@@ -1,0 +1,339 @@
+/* Admin dashboard — standalone theme (independent of the marketing site). */
+:root {
+  --a-bg: #0c1512;
+  --a-panel: #12201b;
+  --a-panel-2: #16271f;
+  --a-line: #25382f;
+  --a-text: #e8f0ec;
+  --a-muted: #8aa499;
+  --a-green: #148257;
+  --a-green-soft: #1b5e44;
+  --a-amber: #e8a33d;
+  --a-red: #d4623f;
+}
+
+.admin-boot,
+.admin-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--a-bg);
+  color: var(--a-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.admin-shell {
+  min-height: 100vh;
+  background: var(--a-bg);
+  color: var(--a-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.admin-logo em {
+  font-style: normal;
+  color: var(--a-amber);
+  font-weight: 600;
+}
+.admin-logo .logo-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--a-green);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ---------- Login ---------- */
+.admin-card {
+  background: var(--a-panel);
+  border: 1px solid var(--a-line);
+  border-radius: 16px;
+  padding: 32px;
+}
+.admin-login {
+  width: min(380px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-login h1 {
+  margin: 4px 0 8px;
+  font-size: 1.5rem;
+}
+.admin-login label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--a-muted);
+}
+.admin-login input {
+  background: var(--a-bg);
+  border: 1px solid var(--a-line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  color: var(--a-text);
+  font-size: 0.95rem;
+}
+.admin-login input:focus {
+  outline: none;
+  border-color: var(--a-green);
+}
+
+/* ---------- Buttons ---------- */
+.admin-btn {
+  background: var(--a-panel-2);
+  border: 1px solid var(--a-line);
+  color: var(--a-text);
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.admin-btn:hover {
+  border-color: var(--a-green);
+}
+.admin-btn-primary {
+  background: var(--a-green);
+  border-color: var(--a-green);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px;
+}
+.admin-btn-primary:hover {
+  background: #16996a;
+}
+.admin-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.admin-error {
+  color: var(--a-amber);
+  font-size: 0.85rem;
+  margin: 0;
+}
+.admin-muted {
+  color: var(--a-muted);
+  padding: 24px 4px;
+}
+
+/* ---------- Shell ---------- */
+.admin-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--a-line);
+  background: var(--a-panel);
+}
+.admin-top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.admin-user {
+  color: var(--a-muted);
+  font-size: 0.85rem;
+}
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--a-line);
+  background: var(--a-panel);
+}
+.admin-tabs button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--a-muted);
+  padding: 13px 16px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.admin-tabs button.active {
+  color: var(--a-text);
+  border-bottom-color: var(--a-amber);
+}
+.admin-main {
+  padding: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ---------- Filters ---------- */
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+.admin-filters .chip {
+  background: var(--a-panel);
+  border: 1px solid var(--a-line);
+  color: var(--a-muted);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.admin-filters .chip.active {
+  background: var(--a-green-soft);
+  border-color: var(--a-green);
+  color: #fff;
+}
+.admin-refresh {
+  margin-left: auto;
+}
+
+/* ---------- Table ---------- */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--a-line);
+  border-radius: 12px;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.admin-table th {
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--a-panel-2);
+  color: var(--a-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--a-line);
+  vertical-align: top;
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.admin-table tbody tr:hover {
+  background: var(--a-panel);
+}
+.admin-table a {
+  color: var(--a-amber);
+  text-decoration: none;
+}
+.cell-nowrap {
+  white-space: nowrap;
+}
+.cell-desc {
+  min-width: 220px;
+  max-width: 340px;
+  color: var(--a-muted);
+}
+.row-new td:first-child {
+  box-shadow: inset 3px 0 0 var(--a-amber);
+}
+
+/* ---------- Status select ---------- */
+.status-sel {
+  background: var(--a-bg);
+  border: 1px solid var(--a-line);
+  color: var(--a-text);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.status-sel.status-new {
+  border-color: var(--a-amber);
+  color: var(--a-amber);
+}
+.status-sel.status-contacted {
+  border-color: #5a8fc7;
+  color: #8db8e0;
+}
+.status-sel.status-closed {
+  color: var(--a-muted);
+}
+
+.admin-icon-btn {
+  background: none;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  padding: 6px 9px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.admin-icon-btn:hover {
+  border-color: var(--a-red);
+}
+
+/* ---------- Moderation pills + actions ---------- */
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  border: 1px solid var(--a-line);
+  white-space: nowrap;
+}
+.pill-pending {
+  color: var(--a-amber);
+  border-color: var(--a-amber);
+  background: rgba(232, 163, 61, 0.1);
+}
+.pill-approved {
+  color: #79d4a6;
+  border-color: var(--a-green);
+  background: rgba(20, 130, 87, 0.12);
+}
+.pill-rejected {
+  color: #e08f78;
+  border-color: var(--a-red);
+  background: rgba(212, 98, 63, 0.1);
+}
+.mod-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.mod-approve {
+  border-color: var(--a-green);
+  color: #79d4a6;
+}
+.mod-approve:hover {
+  background: var(--a-green-soft);
+  color: #fff;
+}
+.mod-reject:hover {
+  border-color: var(--a-red);
+  color: #e08f78;
+}
+
+/* ---------- Verified toggle ---------- */
+.toggle {
+  background: var(--a-bg);
+  border: 1px solid var(--a-line);
+  color: var(--a-muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.toggle.on {
+  background: var(--a-green-soft);
+  border-color: var(--a-green);
+  color: #fff;
+}
